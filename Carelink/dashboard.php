@@ -24,6 +24,7 @@ $role = $_SESSION['role'] ?? 'staff';
 /* NAVBAR FIX */
 .navbar {
     width: 100%;
+    box-sizing: border-box; /* include padding in width */
     background: #1e88e5;
     color: white;
     padding: 14px 24px;
@@ -32,9 +33,13 @@ $role = $_SESSION['role'] ?? 'staff';
     align-items: center;
     position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 1000;
     flex-wrap: wrap; /* allow wrapping on small screens */
     box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    overflow-x: hidden; /* prevent horizontal overflow */
+    gap: 12px; /* space between wrapped items */
 }
 
 .logo-container {
@@ -42,8 +47,8 @@ $role = $_SESSION['role'] ?? 'staff';
     align-items: center;
     gap: 10px;
     flex-shrink: 1;    /* logo can shrink if needed */
-    max-width: 60%;    /* leave room for right side */
-    white-space: nowrap;
+    min-width: 0;      /* allow flex item to shrink below content size */
+    max-width: calc(100% - 200px); /* leave room for right side, but responsive */
 }
 
 .logo-container img {
@@ -51,6 +56,7 @@ $role = $_SESSION['role'] ?? 'staff';
     width: auto;
     object-fit: contain;
     display: block;
+    flex-shrink: 0; /* don't shrink the image */
 }
 
 .logo-text {
@@ -60,6 +66,8 @@ $role = $_SESSION['role'] ?? 'staff';
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis; /* truncate if too long */
+    min-width: 0; /* allow text to shrink */
+    max-width: 100%; /* respect container width */
 }
 
 .navbar-right {
@@ -67,7 +75,44 @@ $role = $_SESSION['role'] ?? 'staff';
     align-items: center;
     gap: 8px;
     white-space: nowrap;
-    flex-shrink: 0; /* never shrink right side */
+    flex-shrink: 1; /* allow shrinking on small screens */
+    min-width: 0; /* allow flex item to shrink */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 16px;
+    }
+    
+    .logo-container {
+        max-width: calc(100% - 150px);
+    }
+    
+    .logo-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    
+    .logo-container {
+        max-width: 100%; /* take full width when wrapped */
+        width: 100%; /* force wrap on very small screens */
+    }
+    
+    .logo-text {
+        font-size: 16px;
+    }
+    
+    .navbar-right {
+        width: 100%; /* take full width when wrapped */
+        justify-content: flex-end; /* align to right */
+    }
 }
 
 
