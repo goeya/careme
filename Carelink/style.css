@@ -1,0 +1,120 @@
+
+
+/* ========== Base ========== */
+:root {
+    --care-blue-600: #1e88e5;
+    --care-blue-700: #1565c0;
+    --muted: #6b7280;
+    --card-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+  
+ 
+  
+  /* ========== Table / Admin styles for list pages ========== */
+  .container-admin {
+    width: 92%;
+    margin: 40px auto;
+  }
+  .table-card {
+    width: 100%;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .table-card table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .table-card th, .table-card td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef4ff;
+    text-align: center;
+  }
+  .table-card th {
+    background: var(--care-blue-600);
+    color: #fff;
+  }
+  .table-card tr:hover { background: #f6fbff; }
+  
+  /* small inline link-buttons */
+  a.btn {
+    display:inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration:none;
+    color: #fff;
+    background: var(--care-blue-600);
+  }
+  a.btn:hover { background: var(--care-blue-700); }
+  
+  /* Back button */
+  a.btn-back {
+    background: #9aa6bf;
+    color: #fff;
+  }
+  
+  /* Card used on dashboard page */
+  .dashboard-card {
+    padding: 22px;
+    text-align:center;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--card-shadow);
+    transition: transform .18s;
+  }
+  .dashboard-card:hover { transform: translateY(-8px); }
+  
+  /* Responsive tweaks */
+  @media (max-width: 880px) {
+    .container { flex-direction: column; height: auto; }
+    .left-panel, .right-panel { width: 100%; height: auto; padding: 22px 18px; }
+  }
+  
+ /* ====================== NAVBAR WITH LOGO FIX ====================== */
+
+.navbar {
+  width: 100%;
+  background: var(--care-blue-600);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--card-shadow);
+  flex-wrap: wrap; /* allow wrapping on small screens */
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 60%;  /* leave space for right side */
+  flex-shrink: 1;  /* allow logo to shrink */
+}
+
+.logo-container img {
+  height: 45px;  /* CONTROL LOGO SIZE HERE */
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;       /* Prevent line breaks */
+  flex-shrink: 0;            /* Never shrink right side */
+}
